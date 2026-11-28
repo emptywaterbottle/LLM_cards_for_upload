@@ -1,26 +1,22 @@
 """
 Anki APKG -> Poe LLM review -> new APKG pipeline, in one GUI.
 
-This combines the three earlier scripts into a single window:
+The whole pipeline runs in a single window:
 
-    1. anki_export_to_csv.py          (read notes out of .apkg files)
-    2. poe_csv_reviewer_gui.py         (send each question to Poe)
-    3. apkg_llm_feedback_builder.py    (write the answers back into
-                                        new *_LLM_feedback.apkg files)
-
-The earlier scripts are left untouched; this file has its own copy of
-the logic it needs, so it runs on its own.
+    1. Read notes out of .apkg files
+    2. Send each question to a model on Poe
+    3. Write the answers back into new *_LLM_feedback.apkg files
 
 Resuming after a timeout, crash, or Stop
 ----------------------------------------
 Every successful Poe response is committed to a SQLite cache file the
 moment it arrives. The cache key is (model + prompt + question text),
-the same scheme the old Poe reviewer used, so:
+so:
 
     * Run again with the same model, prompt and cache file and only the
       questions that have no saved answer are sent to Poe.
-    * You can point the cache at an old *.poe_cache.sqlite3 file from
-      the previous reviewer to reuse answers you already paid for.
+    * You can point the cache at an existing *.poe_cache.sqlite3 file
+      to reuse answers you already paid for.
     * Stop lets requests already in flight finish and saves them; only
       requests that had not started yet are cancelled.
 
@@ -61,7 +57,7 @@ from tkinter import filedialog, messagebox, ttk
 
 
 # ============================================================
-# APKG -> ROWS (from anki_export_to_csv.py)
+# APKG -> ROWS
 # ============================================================
 
 # ---------------------------------------------------------------------
@@ -686,7 +682,7 @@ def extract_rows_from_apkg(apkg_path: Path) -> list[dict[str, str]]:
 
 
 # ============================================================
-# POE API (from poe_csv_reviewer_gui.py)
+# POE API
 # ============================================================
 
 POE_CHAT_COMPLETIONS_URL = "https://api.poe.com/v1/chat/completions"
@@ -1203,7 +1199,7 @@ def process_one_question(
 
 
 # ============================================================
-# APKG LLM FEEDBACK BUILDER (from apkg_llm_feedback_builder.py)
+# APKG LLM FEEDBACK BUILDER
 # ============================================================
 
 # ============================================================
@@ -3578,7 +3574,7 @@ class AnkiPoePipelineApp(tk.Tk):
                 "New files are named <original>_LLM_feedback.apkg. The review "
                 f"CSVs go in a '{WORK_FOLDER_NAME}' subfolder. Leave the cache "
                 f"blank to use {DEFAULT_CACHE_FILE_NAME} in the APKG folder, or "
-                "pick an existing .poe_cache.sqlite3 from the old reviewer to "
+                "pick an existing .poe_cache.sqlite3 to "
                 "reuse answers you already received."
             ),
             wraplength=900,

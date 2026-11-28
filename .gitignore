@@ -13,7 +13,6 @@
 *.db
 *.txt
 !requirements.txt
-!examples/*.txt
 input_apkg/
 output_apkg/
 output/
