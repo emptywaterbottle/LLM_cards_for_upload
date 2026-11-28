@@ -1,0 +1,33 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Generated and personal data
+*.apkg
+*.colpkg
+*.csv
+*.tsv
+*.sqlite
+*.sqlite3
+*.db
+*.txt
+!requirements.txt
+!examples/*.txt
+input_apkg/
+output_apkg/
+output/
+content/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,31 @@
+DECK: 01 Sample Deck
+===
+Q: Which organ produces insulin?
+A: Liver
+B: Pancreas
+C: Spleen
+D: Kidney
+ANS: B
+FB: Insulin is made by beta cells in the pancreatic islets.
+LLM:
+**Why B is correct:** Insulin is secreted by **beta cells** in the **islets of Langerhans** of the pancreas.
+
+**Why the others are wrong:**
+- **A.** The liver responds to insulin but does not make it.
+- **C.** The spleen is a lymphoid organ.
+- **D.** The kidney clears insulin but does not make it.
+===
+Q: What is the normal adult resting heart rate range?
+A: 20 to 40 beats per minute
+B: 60 to 100 beats per minute
+C: 120 to 160 beats per minute
+D: 180 to 220 beats per minute
+ANS: B
+KEEP: yes
+FB: A normal adult resting heart rate is 60 to 100 beats per minute.
+LLM:
+**Why B is correct:** Below 60 is bradycardia and above 100 is tachycardia.
+
+**Why the others are wrong:**
+- **A.** This is marked bradycardia.
+- **C and D.** These are tachycardic rates.
